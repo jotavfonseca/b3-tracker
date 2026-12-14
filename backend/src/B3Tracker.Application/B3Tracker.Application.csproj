@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\B3Tracker.Domain\B3Tracker.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

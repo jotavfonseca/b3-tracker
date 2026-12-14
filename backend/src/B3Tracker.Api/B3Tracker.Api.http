@@ -1,0 +1,5 @@
+@B3Tracker.Api_HostAddress = http://localhost:5177
+
+GET {{B3Tracker.Api_HostAddress}}/health
+
+###

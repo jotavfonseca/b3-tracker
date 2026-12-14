@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/B3Tracker.Api/B3Tracker.Api.csproj" />
+    <Project Path="src/B3Tracker.Application/B3Tracker.Application.csproj" />
+    <Project Path="src/B3Tracker.Domain/B3Tracker.Domain.csproj" />
+    <Project Path="src/B3Tracker.Infrastructure/B3Tracker.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/B3Tracker.Api.IntegrationTests/B3Tracker.Api.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
