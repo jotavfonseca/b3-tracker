@@ -13,7 +13,7 @@ Registrar as compras e vendas de cada ativo, garantindo que o histórico nunca f
 1. A operação pertence ao agregado `Asset`: só é criada ou removida através dele, porque a regra "não vender acima da posição" depende de todas as operações do ativo.
 2. A regra vale **na linha do tempo**, não só no saldo final. As operações são reprocessadas em ordem cronológica a cada inclusão ou exclusão, e a quantidade não pode ficar negativa em nenhum ponto. Exemplo: com uma compra de 100 em 10/03, uma venda de 50 em 05/03 é rejeitada, mesmo que o saldo final seja positivo.
 3. No mesmo dia, as compras são processadas antes das vendas. Assim, comprar e vender no mesmo dia (day trade) é aceito.
-4. Quantidade é `decimal` maior que zero, preço unitário maior que zero, taxas maiores ou iguais a zero. Valores em reais.
+4. Quantidade é `decimal` maior que zero, preço unitário maior que zero, taxas maiores ou iguais a zero. Valores em reais. Todos com até 6 casas decimais e menores que 10¹² (o que a coluna `numeric(18,6)` guarda sem arredondar).
 5. A data da operação não pode estar no futuro (comparada com a data atual de São Paulo).
 6. Não há schema novo: a tabela `Trades` atual comporta o modelo.
 
