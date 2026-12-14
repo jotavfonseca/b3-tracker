@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using B3Tracker.Api.Assets;
 using B3Tracker.Api.ErrorHandling;
+using B3Tracker.Api.Trades;
 using B3Tracker.Application;
 using B3Tracker.Infrastructure;
 using Scalar.AspNetCore;
@@ -30,5 +31,6 @@ app.UseHttpsRedirection();
 
 app.MapHealthChecks("/health");
 app.MapAssets();
+app.MapTrades();
 
 app.Run();

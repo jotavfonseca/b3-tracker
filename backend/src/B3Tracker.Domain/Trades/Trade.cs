@@ -1,15 +1,33 @@
-using B3Tracker.Domain.Assets;
-
 namespace B3Tracker.Domain.Trades;
 
-public class Trade
+/// <summary>
+/// Compra ou venda de um ativo. Entidade interna do agregado Asset: só ele cria e remove operações.
+/// </summary>
+public sealed class Trade
 {
-    public int Id { get; set; }
-    public int AssetId { get; set; }
-    public Asset Asset { get; set; } = null!;
-    public TradeType Type { get; set; }
-    public DateOnly Date { get; set; }
-    public decimal Quantity { get; set; }
-    public decimal UnitPrice { get; set; }
-    public decimal Fees { get; set; }
+    // Usado só pelo EF Core ao materializar do banco.
+    private Trade()
+    {
+        Quantity = null!;
+        UnitPrice = null!;
+        Fees = null!;
+    }
+
+    internal Trade(TradeType type, DateOnly date, Quantity quantity, Money unitPrice, Money fees)
+    {
+        Type = type;
+        Date = date;
+        Quantity = quantity;
+        UnitPrice = unitPrice;
+        Fees = fees;
+    }
+
+    public int Id { get; private set; }
+    public TradeType Type { get; private set; }
+    public DateOnly Date { get; private set; }
+    public Quantity Quantity { get; private set; }
+    public Money UnitPrice { get; private set; }
+    public Money Fees { get; private set; }
+
+    internal decimal SignedQuantity => Type == TradeType.Buy ? Quantity.Value : -Quantity.Value;
 }

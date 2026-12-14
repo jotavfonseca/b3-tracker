@@ -15,5 +15,5 @@ internal sealed class AssetRepository(AppDbContext db) : IAssetRepository
         await db.Assets.AsNoTracking().OrderBy(a => a.Ticker).ToListAsync(ct);
 
     public Task<Asset?> GetByIdAsync(int id, CancellationToken ct) =>
-        db.Assets.FirstOrDefaultAsync(a => a.Id == id, ct);
+        db.Assets.Include(a => a.Trades).FirstOrDefaultAsync(a => a.Id == id, ct);
 }
