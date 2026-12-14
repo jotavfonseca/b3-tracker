@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+
+      - name: Restaurar ferramentas e pacotes
+        run: |
+          dotnet tool restore
+          dotnet restore B3Tracker.slnx
+
+      - name: Verificar formatação
+        run: dotnet format B3Tracker.slnx --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build B3Tracker.slnx --no-restore --configuration Release
+
+      # Os testes de integração usam Testcontainers; o runner ubuntu-latest já tem Docker.
+      - name: Testes
+        run: dotnet test B3Tracker.slnx --no-build --configuration Release
