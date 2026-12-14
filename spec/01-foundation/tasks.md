@@ -40,7 +40,7 @@ Plano: [plan.md](plan.md) · Spec: [spec.md](spec.md)
   - Arquivos: `backend/tests/B3Tracker.Api.IntegrationTests/*` (csproj, factory, testes), `backend/B3Tracker.slnx`, `backend/Directory.Packages.props`
   - Critério da spec: 3, 5, 6
 
-- [ ] **T7: CI e repositório público** (workflow escrito; falta criar o repositório e fazer o primeiro push)
+- [x] **T7: CI e repositório público** (primeiro push em 2026-12-14, CI verde)
   - Aceite: `.github/workflows/ci.yml` roda em push e PR, em `ubuntu-latest`, com: `setup-dotnet` pelo `global.json`, `dotnet tool restore`, `dotnet format --verify-no-changes`, build e todos os testes. O repositório público foi criado e o primeiro push deixou o CI verde.
   - Verificar: aba Actions do GitHub com a execução verde.
   - Arquivos: `.github/workflows/ci.yml`
