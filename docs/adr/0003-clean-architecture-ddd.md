@@ -36,7 +36,7 @@ Dentro de cada camada, o código é organizado por feature, com o nome do módul
 
 ### DDD tático
 
-- **Agregados com invariantes:** `Asset` é raiz de agregado. As regras (quantidade positiva, não vender acima da posição) ficam dentro dele. Entidades não têm setters públicos e são criadas por métodos de fábrica que validam. As entidades atuais ainda são anêmicas: essa regra passa a valer para elas a partir do módulo `assets`.
+- **Agregados com invariantes:** `Asset` é raiz de agregado. As regras (quantidade positiva, não vender acima da posição) ficam dentro dele. Entidades não têm setters públicos e são criadas por métodos de fábrica que validam. As entidades atuais ainda são anêmicas: essa regra passa a valer para `Asset` no módulo `assets` e para `Trade` no módulo `trades`, onde ela ganha regras.
 - **Value objects** para conceitos com validação própria: ticker, dinheiro e quantidade.
 - **Repositórios por agregado**, definidos como portas na `Application`, não um repositório genérico.
 - **Erros de domínio** são exceções de domínio, convertidas em Problem Details (RFC 9457) por um único handler na Api.

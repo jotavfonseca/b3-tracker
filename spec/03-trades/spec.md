@@ -2,7 +2,7 @@
 
 Status: aprovada em 2026-12-14
 Módulo do [mapa de capacidades](../capability-map.md): `trades` · depende de `assets`
-Herda as [convenções do projeto](../conventions.md) e o contrato de erros da [spec de assets](../02-assets/spec.md#contrato-de-erros-passa-a-valer-para-todos-os-módulos).
+Herda as [convenções do projeto](../conventions.md) e o [contrato de erros](../conventions.md#contrato-de-erros).
 
 ## Objetivo
 

@@ -62,10 +62,23 @@ A direção das dependências é garantida pelas referências entre projetos: o 
 
 Padrões transversais:
 
-- Erros de domínio viram exceções de domínio, convertidas em Problem Details (RFC 9457) por um único handler na Api. Sem biblioteca de Result no V1.
+- Erros de domínio viram exceções de domínio, convertidas em Problem Details (RFC 9457) por um único handler na Api (`Api/ErrorHandling/DomainExceptionHandler.cs`), seguindo o [contrato de erros](#contrato-de-erros). Sem biblioteca de Result no V1.
 - Casos de uso são classes simples injetadas por DI, uma por caso de uso. Sem MediatR.
-- Dentro de cada camada, o código é organizado por feature, com o mesmo nome do módulo do mapa: `Domain/Assets/`, `Application/Assets/`, `Api/Assets/`. Nada de pastas por tipo técnico (`Services/`, `DTOs/`) no V1.
+- Dentro de cada camada, o código é organizado por feature, com o mesmo nome do módulo do mapa: `Domain/Assets/`, `Application/Assets/`, `Api/Assets/`. Nada de pastas por tipo técnico (`Services/`, `DTOs/`) no V1. A exceção é o que vários módulos compartilham: `Common/` (exceções do contrato de erros) e `Application/Abstractions/` (portas como `IUnitOfWork` e os repositórios).
 - Cada camada registra as próprias dependências numa extensão (`AddInfrastructure`, `AddApplication`) chamada pelo `Program.cs`. A extensão só é criada quando a camada tiver algo a registrar: `AddApplication` nasce com o primeiro caso de uso.
+
+## Contrato de erros
+
+Definido pelo módulo [`assets`](02-assets/spec.md) e válido para todos os módulos. Todo erro sai como Problem Details (`application/problem+json`).
+
+| Exceção | Camada | HTTP |
+|---|---|---|
+| `DomainValidationException` (valor inválido: ticker mal formado, quantidade ≤ 0). Carrega o nome do campo, que vai para `errors` | Domain | 400 |
+| `BusinessRuleException` (regra de negócio violada: vender acima da posição) | Domain | 422 |
+| `ConflictException` (já existe: ticker duplicado, inclusive por violação do índice único no banco) | Application | 409 |
+| `NotFoundException` | Application | 404 |
+| Corpo da requisição malformado (JSON inválido, enum desconhecido ou enviado como número, campo obrigatório ausente) | Api | 400 |
+| qualquer outra | — | 500, sem detalhes internos |
 
 ## Estilo de código
 
@@ -76,7 +89,12 @@ public sealed class CreateAssetHandler(IAssetRepository assets, IUnitOfWork unit
 {
     public async Task<AssetDto> HandleAsync(CreateAssetCommand command, CancellationToken ct)
     {
-        var asset = Asset.Create(command.Ticker, command.Type);
+        var asset = Asset.Create(Ticker.Create(command.Ticker), command.Type);
+        if (await assets.ExistsAsync(asset.Ticker, ct))
+        {
+            throw new ConflictException($"O ativo {asset.Ticker} já está cadastrado.");
+        }
+
         await assets.AddAsync(asset, ct);
         await unitOfWork.SaveChangesAsync(ct);
         return AssetDto.From(asset);

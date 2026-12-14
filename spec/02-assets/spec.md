@@ -21,7 +21,7 @@ Permitir cadastrar e consultar os ativos da B3 que o usuário acompanha. O ativo
 
 ## Suposições
 
-1. O ticker segue o formato de ações, FIIs, ETFs e BDRs da B3: 4 letras e 1 ou 2 dígitos (`PETR4`, `MXRF11`, `BOVA11`, `AAPL34`). A entrada é normalizada (espaços removidos, letras maiúsculas) antes de validar.
+1. O ticker segue o formato de ações, FIIs, ETFs e BDRs da B3: 4 letras e 1 ou 2 dígitos (`PETR4`, `MXRF11`, `BOVA11`, `AAPL34`). A entrada é normalizada (espaços das bordas removidos, letras maiúsculas) antes de validar.
 2. O sufixo `F` do mercado fracionário (`PETR4F`) é rejeitado: é o mesmo ativo, e aceitá-lo duplicaria a posição.
 3. O tipo do ativo é informado pelo usuário; o sistema não deduz o tipo pelo ticker.
 4. Não há schema novo: a tabela atual comporta o modelo rico.
@@ -40,15 +40,7 @@ Todos os erros saem como Problem Details (RFC 9457). Os de validação trazem o 
 
 ### Contrato de erros (passa a valer para todos os módulos)
 
-Este é o primeiro módulo com regra de negócio, então ele define o mapeamento de erros. Depois de implementado, a tabela vai para o `conventions.md`.
-
-| Exceção | Camada | HTTP |
-|---|---|---|
-| `DomainValidationException` (valor inválido: ticker mal formado, quantidade ≤ 0) | Domain | 400 |
-| `BusinessRuleException` (regra de negócio violada: vender acima da posição) | Domain | 422 |
-| `ConflictException` (já existe: ticker duplicado) | Application | 409 |
-| `NotFoundException` | Application | 404 |
-| qualquer outra | — | 500, sem detalhes |
+Este é o primeiro módulo com regra de negócio, então ele define o mapeamento de erros. Implementado, o contrato passou a viver no [`conventions.md`](../conventions.md#contrato-de-erros), que é a fonte única: valor inválido → 400 com `errors`, regra violada → 422, duplicado → 409, inexistente → 404, qualquer outra → 500 sem detalhes.
 
 ## Modelo de domínio
 
