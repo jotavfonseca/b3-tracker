@@ -6,13 +6,13 @@ App para acompanhar investimentos na B3: registrar compras e vendas e ver posiç
 
 Todas as specs de módulo herdam as [convenções do projeto](conventions.md): stack, comandos, camadas, estilo, testes, fluxo e limites.
 
-| Módulo | Responsabilidade | Depende de | Spec |
-|---|---|---|---|
-| `foundation` | Solução .NET em camadas (Clean Architecture), projetos de teste, CI, ADRs 0002/0003, convenções | — | [foundation/](foundation/spec.md) |
-| `assets` | Cadastrar e listar ativos (ticker e tipo) com domínio rico | `foundation` | a escrever (retroativa) |
-| `trades` | Registrar, listar e excluir compras e vendas; o agregado rejeita venda acima da quantidade em carteira | `assets` | a escrever |
-| `position` | Posição e preço médio ponderado por ativo | `trades` | a escrever |
-| `web-ui` | Frontend Next.js + TypeScript: ativos, operações e posição, consumindo só a API .NET | `assets`, `trades`, `position` | a escrever |
+| # | Módulo | Responsabilidade | Depende de | Spec |
+|---|---|---|---|---|
+| 01 | `foundation` | Solução .NET em camadas (Clean Architecture), projetos de teste, CI, ADRs 0002/0003, convenções | — | [01-foundation/](01-foundation/spec.md) |
+| 02 | `assets` | Cadastrar e listar ativos (ticker e tipo) com domínio rico | `foundation` | [02-assets/](02-assets/spec.md) (retroativa) |
+| 03 | `trades` | Registrar, listar e excluir compras e vendas; o agregado rejeita venda acima da quantidade em carteira | `assets` | [03-trades/](03-trades/spec.md) |
+| 04 | `position` | Posição e preço médio ponderado por ativo | `trades` | [04-position/](04-position/spec.md) |
+| 05 | `web-ui` | Frontend Next.js + TypeScript: ativos, operações e posição, consumindo só a API .NET | `assets`, `trades`, `position` | a escrever |
 
 Ordem de construção: `foundation` → `assets` → `trades` → `position` → `web-ui`
 

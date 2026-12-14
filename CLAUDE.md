@@ -5,7 +5,7 @@
 - Tarefas não triviais começam em plan mode (Opus), com o plano aprovado antes de implementar.
 - Use o subagente `explorador` para pesquisas amplas no repositório antes de planejar.
 - Depois de implementar, use `executor-testes` para validar e `revisor` para a primeira revisão do diff.
-- Spec-driven development: nada é implementado sem spec aprovada. Cada feature tem uma pasta `spec/<módulo>/` com `spec.md`, `plan.md` e `tasks.md`, e o índice é `spec/capability-map.md`. Fluxo spec → plano → tasks → implementação, com aprovação do usuário entre cada fase. Mudança em módulo já entregue ganha uma delta spec.
+- Spec-driven development: nada é implementado sem spec aprovada. Cada feature tem uma pasta numerada pela ordem de construção, `spec/<NN>-<módulo>/` (ex.: `spec/02-assets/`), com `spec.md`, `plan.md` e `tasks.md`, e o índice é `spec/capability-map.md`. Fluxo spec → plano → tasks → implementação, com aprovação do usuário entre cada fase. Mudança em módulo já entregue ganha uma delta spec.
 
 ## Regras de engenharia
 

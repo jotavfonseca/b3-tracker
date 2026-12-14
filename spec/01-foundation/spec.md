@@ -51,7 +51,7 @@ backend/
 .editorconfig                    → estilo verificado por dotnet format
 .github/workflows/ci.yml         → format, build e testes a cada push e PR
 docs/adr/                        → 0002 (Next.js) e 0003 (arquitetura)
-spec/foundation/                 → esta spec, o plano e as tasks
+spec/01-foundation/              → esta spec, o plano e as tasks
 ```
 
 A direção das dependências é garantida pelas referências entre projetos: o compilador recusa `Domain` usando EF ou `Application` usando ASP.NET.

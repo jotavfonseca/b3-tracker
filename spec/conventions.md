@@ -1,6 +1,6 @@
 # Convenções do projeto — V1
 
-Status: aprovada em 2026-12-14 (extraída da [spec do foundation](foundation/spec.md))
+Status: aprovada em 2026-12-14 (extraída da [spec do foundation](01-foundation/spec.md))
 
 Regras que valem para todos os módulos do [mapa de capacidades](capability-map.md). Cada spec de módulo herda este documento e só registra aqui o que muda para todos. Decisões de arquitetura ficam nos ADRs em `docs/adr/`.
 
@@ -55,7 +55,7 @@ docs/adr/                        → decisões de arquitetura
 spec/
   capability-map.md              → índice dos módulos
   conventions.md                 → este documento
-  <módulo>/                      → uma pasta por feature: spec.md, plan.md, tasks.md
+  <NN>-<módulo>/                 → uma pasta por feature, numerada pela ordem de construção (01-foundation, 02-assets…): spec.md, plan.md, tasks.md
 ```
 
 A direção das dependências é garantida pelas referências entre projetos: o compilador recusa `Domain` usando EF ou `Application` usando ASP.NET.
@@ -107,7 +107,7 @@ public sealed class CreateAssetHandler(IAssetRepository assets, IUnitOfWork unit
 ## Fluxo de trabalho
 
 - Nada é implementado sem spec aprovada. Fluxo: spec → plano → tasks → implementação, com aprovação do usuário entre cada fase.
-- Mudança em módulo já entregue ganha uma delta spec (`spec/<módulo>/delta-<mudança>.md`, com plano e tasks próprios na mesma pasta).
+- Mudança em módulo já entregue ganha uma delta spec (`spec/<NN>-<módulo>/delta-<mudança>.md`, com plano e tasks próprios na mesma pasta).
 - Uma task por vez: implementar, validar com `executor-testes`, revisar o diff com `revisor`, e então o usuário revisa.
 - Commits em Conventional Commits, um por task, só quando o usuário pedir.
 
