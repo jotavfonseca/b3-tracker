@@ -7,5 +7,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/B3Tracker.Api.IntegrationTests/B3Tracker.Api.IntegrationTests.csproj" />
+    <Project Path="tests/B3Tracker.Application.Tests/B3Tracker.Application.Tests.csproj" />
+    <Project Path="tests/B3Tracker.Domain.Tests/B3Tracker.Domain.Tests.csproj" />
   </Folder>
 </Solution>
