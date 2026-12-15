@@ -17,3 +17,17 @@ Detalhes (comandos, estrutura, estilo, testes e limites) em `spec/conventions.md
 - Sem MediatR, CQRS, AutoMapper ou repositório genérico no V1 (ADR 0003).
 - Toda regra de negócio nova chega com teste. O build não pode ter warnings.
 - Commits em Conventional Commits. Só faça commit ou push quando o usuário pedir.
+
+## Agent skills
+
+### Issue tracker
+
+Specs e tickets ficam nas pastas `spec/<NN>-<módulo>/` (tickets são itens do `tasks.md`), não no GitHub Issues. Veja `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Os cinco papéis padrão (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`), registrados como sub-item `Triagem:` no ticket. Veja `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` na raiz e ADRs em `docs/adr/`. Veja `docs/agents/domain.md`.
